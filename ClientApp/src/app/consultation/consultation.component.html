@@ -1,0 +1,70 @@
+<div class="consultation container">
+  <h1>New Consultation</h1>
+
+  @if (!consultationInProgress) {
+    <div class="question-section">
+      <h2>What would you like guidance on?</h2>
+      <form [formGroup]="questionForm" class="question-form">
+        <div class="form-group">
+          <textarea 
+            formControlName="question" 
+            placeholder="Enter your question or intention here..."
+            rows="4"
+          ></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="startConsultation()">Begin Consultation</button>
+      </form>
+    </div>
+  } @else {
+    <div class="toss-section">
+      <div class="toss-header">
+        <h2>Performing Toss {{ currentToss + 1 }} of {{ maxTosses }}</h2>
+        <p>Focus on your question and click the button below to toss the coins.</p>
+      </div>
+
+      <div class="toss-controls">
+        <button 
+          class="btn btn-primary" 
+          (click)="performToss()"
+          [disabled]="currentToss >= maxTosses"
+        >
+          @if (currentToss < maxTosses) {
+            Toss Coins
+          } @else {
+            Consultation Complete
+          }
+        </button>
+      </div>
+
+      @if (currentToss > 0) {
+        <div class="toss-history">
+          <h3>Toss Results So Far</h3>
+          <div class="hexagram-display">
+            @for (result of tossResults; track result; let i = $index) {
+              <div class="line">
+                <div class="line-value">{{ getLineSymbol(result) }}</div>
+                <div class="line-description">{{ getLineDescription(result) }}</div>
+                <div class="coin-toss-result">
+                  @for (coin of coinTosses[i]; track coin) {
+                    <span class="coin">{{ coin.heads ? 'H' : 'T' }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="instructions">
+    <h3>About the Coin Tossing Method</h3>
+    <p>The traditional I Ching method uses three coins. Each coin represents a different aspect of the situation, and the combination of results determines the type of line:</p>
+    <ul>
+      <li>Three heads (HHH): Changing Yang (value 3) - becomes Yin</li>
+      <li>Two heads, one tail (HHT, HTH, THH): Static Yin (value 2)</li>
+      <li>One head, two tails (HTT, THT, TTH): Static Yang (value 1)</li>
+      <li>Three tails (TTT): Changing Yin (value 0) - becomes Yang</li>
+    </ul>
+  </div>
+</div>

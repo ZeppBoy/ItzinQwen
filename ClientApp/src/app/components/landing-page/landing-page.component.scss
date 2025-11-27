@@ -1,0 +1,114 @@
+.landing-page {
+  padding: 2rem 0;
+
+  .hero {
+    background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), 
+                url('/assets/images/hero-bg.jpg') center/cover;
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+      }
+    }
+  }
+
+  .features {
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-size: 2rem;
+      color: var(--primary-red);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s;
+
+      h3 {
+        color: var(--primary-red);
+        margin-bottom: 1rem;
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+    }
+  }
+
+  .about-section {
+    h2 {
+      color: var(--primary-red);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    p {
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .landing-page {
+    .hero {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+
+        .btn {
+          width: 100%;
+          max-width: 250px;
+        }
+      }
+    }
+
+    .features .feature-card {
+      padding: 1.5rem;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<div class="history container">
+  <h1>Consultation History</h1>
+  
+  @if (consultations.length > 0) {
+    <div class="history-list">
+      @for (consultation of consultations; track consultation.consultationId) {
+        <div class="consultation-card">
+          <div class="card-header">
+            <h3>{{ getFormattedDate(consultation.consultationDate) }}</h3>
+            <span class="hexagram-number">Hexagram {{ consultation.primaryHexagram?.number }}</span>
+          </div>
+          
+          <div class="card-body">
+            <div class="question-section">
+              <h4>Question:</h4>
+              <p>{{ consultation.question }}</p>
+            </div>
+            
+            <div class="hexagram-section">
+              <h4>Primary Hexagram:</h4>
+              <div class="hexagram-info">
+                <div class="hexagram-name">
+                  <span class="chinese">{{ consultation.primaryHexagram?.chineseName }}</span>
+                  <span class="pinyin">({{ consultation.primaryHexagram?.pinyin }})</span>
+                  <span class="english">{{ consultation.primaryHexagram?.englishName }}</span>
+                </div>
+                
+                <div class="judgment">
+                  <h5>Judgment:</h5>
+                  <p>{{ consultation.primaryHexagram?.judgmentEN }}</p>
+                </div>
+                
+                <div class="image">
+                  <h5>Image:</h5>
+                  <p>{{ consultation.primaryHexagram?.imageEN }}</p>
+                </div>
+              </div>
+            </div>
+            
+            @if (consultation.userNotes) {
+              <div class="notes-section">
+                <h4>Personal Notes:</h4>
+                <p>{{ consultation.userNotes }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-history">
+      <h3>No consultations yet</h3>
+      <p>Begin your first consultation to see it appear here</p>
+      <a href="/consultation" class="btn btn-primary">Start Consultation</a>
+    </div>
+  }
+</div>

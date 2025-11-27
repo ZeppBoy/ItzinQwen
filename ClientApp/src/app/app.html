@@ -1,0 +1,32 @@
+<!-- Header -->
+<header class="app-header">
+  <div class="container">
+    <div class="logo">
+      <h1><a routerLink="/">Itzin - I Ching Divination</a></h1>
+    </div>
+    <nav class="nav">
+      @if (isAuthenticated()) {
+        <span class="user-greeting">Welcome, {{ (currentUser | async)?.firstName || 'User' }}!</span>
+        <a routerLink="/dashboard" class="nav-link">Dashboard</a>
+        <a routerLink="/consultation" class="nav-link">New Consultation</a>
+        <a routerLink="/history" class="nav-link">History</a>
+        <button (click)="logout()" class="btn btn-logout">Logout</button>
+      } @else {
+        <a routerLink="/login" class="nav-link">Login</a>
+        <a routerLink="/register" class="nav-link">Register</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="app-main">
+  <router-outlet />
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <div class="container">
+    <p>Itzin - I Ching Divination System &copy; {{ getCurrentYear() }}</p>
+  </div>
+</footer>
